@@ -23,8 +23,16 @@ they map is a proposal you confirm, and they migrate only when you say yes. See 
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[releases page](https://github.com/Harlock123/AVADataMapper/releases). Unzip or untar and run `AVADataMapper`
-(`AVADataMapper.exe` on Windows); nothing else needs installing.
+[releases page](https://github.com/Harlock123/AVADataMapper/releases). Unzip or untar, then:
+
+- **Windows:** run `AVADataMapper.exe`.
+- **macOS:** open `AVADataMapper.app` (drag it to Applications if you like). The builds aren't signed with a developer
+  certificate, so the first time, right-click it and choose Open (or `xattr -dr com.apple.quarantine AVADataMapper.app`).
+- **Linux:** run `./AVADataMapper`. To put it in the app launcher (Omarchy's included) with its icon, run
+  `./AVADataMapper install-desktop` once; again if you move the program, and `./AVADataMapper uninstall-desktop` takes
+  it out. It writes `~/.local/share/applications/avadatamapper.desktop` and the icon, and needs no root.
+
+Nothing else needs installing.
 
 ## The mapping
 
@@ -166,6 +174,7 @@ sign-off report. Each is run call by call in the tests.
 ```bash
 AVADataMapper [map.dmap] [--real | --mask]       # open a mapping; what agents see
 AVADataMapper --mcp [--attach] [--root FOLDER] [--real | --mask] [--http [ADDRESS:]PORT …]
+AVADataMapper install-desktop | uninstall-desktop     # Linux: put it in the app launcher, or take it out
 ```
 
 ## Samples
@@ -196,6 +205,14 @@ MAPPER_SHOTS=Screenshots dotnet test --filter Screenshots         # these pictur
 ```
 
 .NET 10 and Avalonia 11.3. `AGENTS.md` has how the code is put together.
+
+**The icon** (AVADataMapper's own): the old database, in amber, and the new one, in cyan, with the data moving
+across; AVALegacyLens and AVAParityCheck share its dark tile and colours. It is drawn in
+`src/AVADataMapper/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16 to 24 px);
+`make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon by
+`App`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the app bundle's). The build puts the
+macOS program in `AVADataMapper.app` with the icon and `packaging/macos/Info.plist`, on Linux like everything else:
+the SDK has already signed the program ad hoc, which is all Apple silicon asks.
 
 ## License
 

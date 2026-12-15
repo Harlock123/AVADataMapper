@@ -40,7 +40,7 @@ public sealed class SchemaTests
             Assert.Equal(t.PrimaryKey, l.PrimaryKey);
             Assert.Equal(t.ForeignKeys.Select(f => (string.Join(",", f.Columns), f.RefTable.Split('.')[^1], string.Join(",", f.RefColumns))), l.ForeignKeys.Select(f => (string.Join(",", f.Columns), f.RefTable, string.Join(",", f.RefColumns))));
         }
-        Assert.Empty(tsql.Table("tblCharge")!.ForeignKeys.Where(f => f.Columns.Contains("PatID")));
+        Assert.DoesNotContain(tsql.Table("tblCharge")!.ForeignKeys, f => f.Columns.Contains("PatID"));
     }
 
     [Fact]

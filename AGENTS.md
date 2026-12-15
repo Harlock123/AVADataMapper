@@ -117,6 +117,12 @@ docker run -d --name dm-mssql -e ACCEPT_EULA=1 -e MSSQL_SA_PASSWORD='…' -p 114
   the parity suite (they hold the data) need values allowed.
 - **The AI Chat is a copy** of AVAModeler.Chat's (as in the other AVA apps): fix a chat bug in all of them.
 - **No real data in the repository.** Every person, payer and number in the samples is invented.
+- **The icon** is drawn in `src/AVADataMapper/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
+  run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
+  window gets the icon from a style in `App.cs`, so new windows and dialogs need nothing. On macOS the build puts
+  everything published in `AVADataMapper.app/Contents/MacOS` with `packaging/macos/Info.plist` (no codesign step: the
+  SDK signs the apphost ad hoc, even on Linux); on Linux, `AVADataMapper install-desktop` (`DesktopEntry.cs`, run by
+  `Program` before any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVADataMapper`.
 
 ## Making a change
 

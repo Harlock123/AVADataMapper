@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVADataMapper's icon: the old database (amber) and the new one (cyan), and the data moving across. The
+       AVA modernisation tools share the dark tile, amber for the old system and cyan for the new.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg for the smallest sizes):
+       run make-icons.sh beside it after changing it. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3446"/><stop offset="1" stop-color="#131923"/>
+    </linearGradient>
+    <linearGradient id="old" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c07a2c"/><stop offset="0.45" stop-color="#f0b45e"/><stop offset="1" stop-color="#b06a22"/>
+    </linearGradient>
+    <linearGradient id="new" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a95b5"/><stop offset="0.45" stop-color="#6ad6ee"/><stop offset="1" stop-color="#21809e"/>
+    </linearGradient>
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="156" y2="0">
+      <stop offset="0" stop-color="#f0b45e"/><stop offset="1" stop-color="#6ad6ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#panel)"/>
+  <rect x="10.5" y="10.5" width="235" height="235" rx="45.5" fill="none" stroke="#8fa3bf" stroke-opacity="0.55" stroke-width="5"/>
+  <!-- the old database -->
+  <path d="M30,72 V178 A34,13 0 0 0 98,178 V72 Z" fill="url(#old)"/>
+  <ellipse cx="64" cy="72" rx="34" ry="13" fill="#f8d49a"/>
+  <g fill="none" stroke="#7a4512" stroke-width="5">
+    <path d="M30,108 A34,13 0 0 0 98,108"/><path d="M30,143 A34,13 0 0 0 98,143"/>
+  </g>
+  <!-- the new one -->
+  <path d="M158,72 V178 A34,13 0 0 0 226,178 V72 Z" fill="url(#new)"/>
+  <ellipse cx="192" cy="72" rx="34" ry="13" fill="#b4ecf8"/>
+  <g fill="none" stroke="#0f4d61" stroke-width="5">
+    <path d="M158,108 A34,13 0 0 0 226,108"/><path d="M158,143 A34,13 0 0 0 226,143"/>
+  </g>
+  <!-- the mapping: the data moving from one to the other -->
+  <path d="M104,116 H128 V98 L154,125 L128,152 V134 H104 Z" fill="#eef3fa" stroke="#131923" stroke-width="3" stroke-linejoin="round"/>
+</svg>
