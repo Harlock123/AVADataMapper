@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- The macOS app bundle's description. The build (.github/workflows/build.yml) fills in __BUILD__ (the CI run's
-     number) and puts it in AVADataMapper.app/Contents with the icon (Resources/AppIcon.icns). The version is
-     Directory.Build.props's <Version>. -->
+<!-- The macOS app bundle's description. The build (.github/workflows/build.yml) fills in __VERSION__
+     (Directory.Build.props's) and puts it in AVADataMapper.app/Contents with the icon (Resources/AppIcon.icns). -->
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
@@ -20,9 +19,9 @@
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>__VERSION__</string>
   <key>CFBundleVersion</key>
-  <string>__BUILD__</string>
+  <string>__VERSION__</string>
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>LSApplicationCategoryType</key>
